@@ -1,0 +1,304 @@
+
+"use client";
+
+import { useState } from "react";
+
+export default function Home() {
+  const [aiOn, setAiOn] = useState(false);
+  const [tab, setTab] = useState("Dashboard");
+
+  const stats = [
+    ["👥", "Followers", "12,480", "+8.2%"],
+    ["📈", "New Followers", "386", "+12.4%"],
+    ["📉", "Unfollows", "42", "-3.1%"],
+    ["❤️", "Engagement", "4.86%", "+0.6%"]
+  ];
+
+  const menu = [
+    "Dashboard",
+    "Content Planner",
+    "Messages",
+    "Followers",
+    "Reports",
+    "Activity Log",
+    "Settings"
+  ];
+
+  return (
+    <main className="app">
+      <aside className="sidebar">
+        <h2>✳ Insta AI</h2>
+        <p className="muted">CREATOR WORKSPACE</p>
+        <div className="account">📸 Instagram Creator</div>
+
+        {menu.map(item => (
+          <button
+            key={item}
+            className={tab === item ? "active" : ""}
+            onClick={() => setTab(item)}
+          >
+            {item}
+          </button>
+        ))}
+
+        <div className="sidebar-bottom">
+          <p>AI Assistant</p>
+          <strong>{aiOn ? "🟢 Active" : "🔴 Paused"}</strong>
+        </div>
+      </aside>
+
+      <section className="main">
+        <header>
+          <div>
+            <h1>{tab}</h1>
+            <p className="muted">
+              Manage your Instagram with AI
+            </p>
+          </div>
+          <span className="profile">👤 Owner</span>
+        </header>
+
+        <section className="control">
+          <div>
+            <h2>🤖 AI Automation</h2>
+            <p>
+              {aiOn
+                ? "AI enabled in demo mode"
+                : "AI automation is currently paused"}
+            </p>
+          </div>
+
+          <button
+            className={aiOn ? "on" : "off"}
+            onClick={() => setAiOn(!aiOn)}
+          >
+            {aiOn ? "TURN OFF" : "TURN ON"}
+          </button>
+        </section>
+
+        <p className="warning">
+          Demo Mode: Instagram अभी Connect नहीं है।
+          ये Dashboard sample data दिखाता है।
+        </p>
+
+        <h2>Account Overview</h2>
+
+        <div className="stats">
+          {stats.map((s, i) => (
+            <div className="card" key={i}>
+              <span>{s[0]}</span>
+              <p>{s[1]}</p>
+              <h2>{s[2]}</h2>
+              <small>{s[3]}</small>
+            </div>
+          ))}
+        </div>
+
+        <div className="grid">
+          <div className="panel">
+            <h2>⚡ Quick Actions</h2>
+            <button onClick={() => setTab("Content Planner")}>
+              📝 Create Post
+            </button>
+            <button onClick={() => setTab("Messages")}>
+              💬 Manage Messages
+            </button>
+            <button onClick={() => setTab("Reports")}>
+              📊 View Reports
+            </button>
+          </div>
+
+          <div className="panel">
+            <h2>📊 AI Status</h2>
+            <p>Automation: {aiOn ? "ON" : "OFF"}</p>
+            <p>Post Approval: Required</p>
+            <p>Message Approval: Required</p>
+            <p>Instagram: Not Connected</p>
+          </div>
+        </div>
+
+        <div className="panel">
+          <h2>📋 Approval Queue</h2>
+          <div className="item">
+            <div>
+              <strong>Instagram Post Draft</strong>
+              <p>New content ready for review</p>
+            </div>
+            <span>Pending</span>
+          </div>
+          <div className="item">
+            <div>
+              <strong>Story Idea</strong>
+              <p>Behind the scenes content</p>
+            </div>
+            <span>Pending</span>
+          </div>
+          <div className="item">
+            <div>
+              <strong>DM Reply</strong>
+              <p>Suggested response for a message</p>
+            </div>
+            <span>Pending</span>
+          </div>
+        </div>
+
+        <footer>
+          Instagram AI Manager · Demo Dashboard
+        </footer>
+      </section>
+
+      <style jsx>{`
+        * { box-sizing: border-box; }
+        .app {
+          min-height: 100vh;
+          display: flex;
+          background: #f5f6fc;
+          color: #202139;
+          font-family: Arial, sans-serif;
+        }
+        .sidebar {
+          width: 245px;
+          background: #17182d;
+          color: white;
+          padding: 25px 16px;
+          display: flex;
+          flex-direction: column;
+        }
+        .sidebar h2 { color: #a9a6ff; }
+        .muted { color: #9293a9; font-size: 13px; }
+        .account {
+          padding: 14px;
+          background: #292a45;
+          border-radius: 10px;
+          margin: 20px 0;
+        }
+        .sidebar button {
+          padding: 13px;
+          border: 0;
+          background: transparent;
+          color: #d0d1df;
+          text-align: left;
+          border-radius: 8px;
+          cursor: pointer;
+          margin-bottom: 5px;
+        }
+        .sidebar button.active {
+          background: #5655ad;
+          color: white;
+        }
+        .sidebar-bottom { margin-top: auto; }
+        .main { flex: 1; padding: 30px; min-width: 0; }
+        header {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          margin-bottom: 25px;
+        }
+        h1 { font-size: 27px; }
+        .profile {
+          background: white;
+          padding: 12px;
+          border-radius: 10px;
+        }
+        .control {
+          background: white;
+          border: 1px solid #e7e7f0;
+          padding: 22px;
+          border-radius: 15px;
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          margin-bottom: 15px;
+        }
+        .control p { color: #777; font-size: 13px; }
+        .control button {
+          padding: 12px 22px;
+          border: 0;
+          color: white;
+          border-radius: 9px;
+          font-weight: bold;
+          cursor: pointer;
+        }
+        .on { background: #159b69; }
+        .off { background: #df5151; }
+        .warning {
+          background: #fff4dc;
+          color: #946b22;
+          padding: 13px;
+          border-radius: 9px;
+          font-size: 13px;
+          margin-bottom: 25px;
+        }
+        .stats {
+          display: grid;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 15px;
+          margin: 15px 0 25px;
+        }
+        .card, .panel {
+          background: white;
+          border: 1px solid #e8e8f0;
+          border-radius: 13px;
+          padding: 20px;
+        }
+        .card p { color: #777; font-size: 13px; }
+        .card h2 { font-size: 25px; margin: 8px 0; }
+        .card small { color: #159b69; }
+        .grid {
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 15px;
+          margin-bottom: 20px;
+        }
+        .panel { margin-bottom: 18px; }
+        .panel button {
+          display: block;
+          width: 100%;
+          padding: 13px;
+          border: 1px solid #eee;
+          background: #f8f8ff;
+          text-align: left;
+          border-radius: 8px;
+          margin: 10px 0;
+          cursor: pointer;
+        }
+        .item {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          padding: 13px 0;
+          border-top: 1px solid #eee;
+          gap: 10px;
+        }
+        .item p { font-size: 12px; color: #888; }
+        .item span {
+          color: #a27627;
+          background: #fff4dc;
+          padding: 6px 10px;
+          border-radius: 7px;
+          font-size: 11px;
+        }
+        footer {
+          text-align: center;
+          color: #999;
+          padding: 20px;
+          font-size: 12px;
+        }
+        @media(max-width: 850px) {
+          .sidebar { width: 175px; }
+          .stats { grid-template-columns: 1fr 1fr; }
+          .main { padding: 18px; }
+        }
+        @media(max-width: 600px) {
+          .app { flex-direction: column; }
+          .sidebar { width: 100%; }
+          .sidebar-bottom { display: none; }
+          .sidebar button { display: inline-block; }
+          .grid { grid-template-columns: 1fr; }
+          .control { align-items: flex-start; }
+        }
+      `}</style>
+    </main>
+  );
+}
